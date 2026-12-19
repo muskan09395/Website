@@ -1,0 +1,59 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { hipl, posts } from './posts';
+import { BookButton, Rule } from './ui';
+
+const find = (slug: string) => posts.find((p) => p.slug === slug)!;
+
+export function articleMeta(slug: string): Metadata {
+  const post = find(slug);
+  return {
+    title: post.title,
+    description: post.summary,
+    alternates: { canonical: post.source }, // tells Google that HIPL has the original
+  };
+}
+
+export default function Article({ slug, lede, children }: { slug: string; lede: string; children: React.ReactNode }) {
+  const post = find(slug);
+  const others = posts.filter((p) => p.slug !== slug);
+  return (
+    <article className="article wrap">
+      <header>
+        <Link href="/blog/" className="back">
+          <span aria-hidden="true">←</span> Blog
+        </Link>
+        <h1>{post.title}</h1>
+        <p className="lede">{lede}</p>
+        <p className="credit">
+          First published by{' '}
+          <a href={post.source} target="_blank" rel="noopener">
+            {hipl.name}, {hipl.fullName}
+          </a>
+          . {post.minutes} min read.
+        </p>
+        <Rule />
+      </header>
+      <div className="prose">{children}</div>
+      <aside className="origin">
+        <p>
+          This article first appeared in {hipl.series}, a series by {hipl.fullName}.
+        </p>
+        <a className="text-link" href={post.source} target="_blank" rel="noopener">
+          Read the original on {hipl.name} <span aria-hidden="true">→</span>
+        </a>
+      </aside>
+      {others.length > 0 && (
+        <nav className="next" aria-label="More articles">
+          {others.map((p) => (
+            <Link key={p.slug} href={`/blog/${p.slug}/`}>
+              <span>Read next</span>
+              {p.title}
+            </Link>
+          ))}
+        </nav>
+      )}
+      <BookButton outline />
+    </article>
+  );
+}
