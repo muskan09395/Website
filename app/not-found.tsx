@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { Rule } from '@/components/ui';
 
+export const metadata = { title: 'Page not found' };
+
 export default function NotFound() {
   return (
     <section className="page-head wrap">

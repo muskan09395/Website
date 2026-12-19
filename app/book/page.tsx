@@ -1,15 +1,18 @@
-import type { Metadata } from 'next';
 import BookingForm from '@/components/BookingForm';
+import { breadcrumbs, JsonLd, pageMeta } from '@/components/seo';
 import { ContactLinks, Rule } from '@/components/ui';
 
-export const metadata: Metadata = {
-  title: 'Book Your Consultation',
-  description: 'Send Muskan your birth details on WhatsApp or by email to book a Vedic astrology consultation.',
-};
+export const metadata = pageMeta({
+  path: '/book/',
+  title: 'Book a Vedic Astrology Consultation | House of Mysteries',
+  description:
+    'Book a Vedic astrology consultation with Muskan Gupta. Share your date, time and place of birth on WhatsApp or by email to arrange your reading.',
+});
 
 export default function Book() {
   return (
     <section className="book wrap">
+      <JsonLd data={breadcrumbs(['Book', '/book/'])} />
       <div>
         <h1>
           Book your <em>consultation</em>

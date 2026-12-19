@@ -1,14 +1,17 @@
-import type { Metadata } from 'next';
+import { breadcrumbs, business, JsonLd, pageMeta, person } from '@/components/seo';
 import { BookButton, Rule, ServiceStrip } from '@/components/ui';
 
-export const metadata: Metadata = {
-  title: 'About Muskan Gupta',
-  description: 'Meet Muskan Gupta, the Vedic astrologer behind House of Mysteries.',
-};
+export const metadata = pageMeta({
+  path: '/about/',
+  title: 'About Muskan Gupta, Vedic Astrologer | House of Mysteries',
+  description:
+    'Meet Muskan Gupta, the Vedic astrologer behind House of Mysteries. She reads birth charts to help you understand your strengths, challenges and path.',
+});
 
 export default function About() {
   return (
     <>
+      <JsonLd data={{ '@graph': [person, business, breadcrumbs(['About', '/about/'])] }} />
       <section className="about wrap">
         <div className="portrait">
           <svg className="crest" viewBox="-120 -70 240 110" aria-hidden="true">
@@ -24,7 +27,7 @@ export default function About() {
             <path d="M6-19A20 20 0 1 0 18 10 16 16 0 1 1 6-19Z" fill="currentColor" />
           </svg>
           <div className="arch">
-            <img src="/images/muskan.webp" alt="Muskan Gupta, founder of House of Mysteries" width={620} height={926} />
+            <img src="/images/muskan.webp" alt="Muskan Gupta, Vedic astrologer and founder of House of Mysteries" fetchPriority="high" width={620} height={926} />
           </div>
         </div>
         <div>

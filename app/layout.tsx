@@ -4,20 +4,16 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import MoonPhases from '@/components/MoonPhases';
 import Sky from '@/components/Sky';
+import { siteUrl } from '@/components/seo';
 import './globals.css';
 
 const garamond = EB_Garamond({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font', display: 'swap' });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:3000';
-const description =
-  'Vedic astrology with Muskan Gupta. Birth chart readings, career guidance, love and relationships, and personalised horoscopes.';
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: 'House of Mysteries | Vedic Astrology with Muskan Gupta', template: '%s | House of Mysteries' },
-  description,
-  openGraph: { siteName: 'House of Mysteries', type: 'website', description },
-  twitter: { card: 'summary_large_image' },
+  // Code from Google Search Console, if you verify the site with an HTML tag
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 
 export const viewport: Viewport = { themeColor: '#050302', colorScheme: 'dark' };

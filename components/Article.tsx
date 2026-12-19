@@ -1,17 +1,19 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { hipl, posts } from './posts';
+import { breadcrumbs, JsonLd, pageMeta } from './seo';
 import { BookButton, Rule } from './ui';
 
 const find = (slug: string) => posts.find((p) => p.slug === slug)!;
 
-export function articleMeta(slug: string): Metadata {
+export function articleMeta(slug: string) {
   const post = find(slug);
-  return {
-    title: post.title,
+  return pageMeta({
+    path: `/blog/${slug}/`,
+    title: `${post.title} | House of Mysteries`,
     description: post.summary,
-    alternates: { canonical: post.source }, // tells Google that HIPL has the original
-  };
+    canonical: post.source, // tells Google that HIPL has the original
+    type: 'article',
+  });
 }
 
 export default function Article({ slug, lede, children }: { slug: string; lede: string; children: React.ReactNode }) {
@@ -19,6 +21,7 @@ export default function Article({ slug, lede, children }: { slug: string; lede: 
   const others = posts.filter((p) => p.slug !== slug);
   return (
     <article className="article wrap">
+      <JsonLd data={breadcrumbs(['Blog', '/blog/'], [post.title, `/blog/${slug}/`])} />
       <header>
         <Link href="/blog/" className="back">
           <span aria-hidden="true">←</span> All articles

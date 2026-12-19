@@ -1,23 +1,26 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import Icon from '@/components/Icon';
 import { BookButton, Rule } from '@/components/ui';
+import { breadcrumbs, business, JsonLd, pageMeta, person, serviceList } from '@/components/seo';
 import { services } from '@/components/site';
 
-export const metadata: Metadata = {
-  title: 'Services',
-  description: 'Birth chart readings, career guidance, love and relationships, and personalised horoscopes with Muskan Gupta.',
-};
+export const metadata = pageMeta({
+  path: '/services/',
+  title: 'Birth Chart, Career & Love Astrology Readings | House of Mysteries',
+  description:
+    'Choose a Vedic astrology reading with Muskan Gupta: birth chart (kundli), career guidance, love and relationships, or a personalised horoscope.',
+});
 
 export default function Services() {
   return (
     <>
+      <JsonLd data={{ '@graph': [business, person, ...serviceList, breadcrumbs(['Services', '/services/'])] }} />
       <section className="page-head wrap">
         <h1>
           Four ways to <em>read your sky</em>
         </h1>
         <Rule />
-        <p>Every reading begins with your birth chart. Choose the question you’re carrying.</p>
+        <p>Every Vedic astrology reading begins with your birth chart, or kundli. Choose the question you’re carrying.</p>
       </section>
 
       <section className="wrap readings">

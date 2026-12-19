@@ -1,11 +1,28 @@
 import Link from 'next/link';
 import Kundli from '@/components/Kundli';
 import PostList from '@/components/PostList';
+import { business, ids, JsonLd, pageMeta, person, siteUrl } from '@/components/seo';
 import { BookButton, ContactLinks, Rule, ServiceStrip } from '@/components/ui';
+
+export const metadata = pageMeta({
+  path: '/',
+  title: 'Vedic Astrologer Muskan Gupta | House of Mysteries',
+  description:
+    'Vedic astrology readings with Muskan Gupta: birth chart (kundli) reading, career guidance, love and relationships, and personalised horoscopes. Book on WhatsApp.',
+});
 
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={{
+          '@graph': [
+            business,
+            person,
+            { '@type': 'WebSite', '@id': ids.site, name: 'House of Mysteries', url: `${siteUrl}/`, inLanguage: 'en', publisher: { '@id': ids.business } },
+          ],
+        }}
+      />
       <section className="hero">
         <div className="hero-cloud hero-cloud-l" aria-hidden="true" />
         <div className="hero-cloud hero-cloud-r" aria-hidden="true" />
@@ -14,6 +31,7 @@ export default function Home() {
             <h1>
               Your stars hold the <em>answers.</em>
             </h1>
+            <p className="hero-what">Vedic astrology readings with Muskan Gupta</p>
             <Rule />
             <p className="caps">Discover • Decipher • Align</p>
             <BookButton />
@@ -50,7 +68,7 @@ export default function Home() {
 
       <section className="split wrap">
         <div className="arch">
-          <img src="/images/arch-sky.webp" alt="" width={978} height={1158} />
+          <img src="/images/arch-sky.webp" alt="" loading="lazy" width={978} height={1158} />
         </div>
         <div>
           <h2>

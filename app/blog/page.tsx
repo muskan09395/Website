@@ -1,16 +1,18 @@
-import type { Metadata } from 'next';
 import PostList from '@/components/PostList';
 import { hipl } from '@/components/posts';
+import { breadcrumbs, JsonLd, pageMeta } from '@/components/seo';
 import { Rule } from '@/components/ui';
 
-export const metadata: Metadata = {
-  title: 'Blog',
-  description: 'Reading on Jyotish, Vedic astrology and the Hindu calendar, from House of Mysteries and HIPL.',
-};
+export const metadata = pageMeta({
+  path: '/blog/',
+  title: 'Vedic Astrology Blog: Jyotish & the Hindu Calendar | House of Mysteries',
+  description: 'Short, clear reads on Jyotish (Vedic astrology), the Moon and the Hindu calendar from House of Mysteries.',
+});
 
 export default function Blog() {
   return (
     <>
+      <JsonLd data={breadcrumbs(['Blog', '/blog/'])} />
       <section className="page-head wrap">
         <h1>Blog</h1>
         <Rule />
