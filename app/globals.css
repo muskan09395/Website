@@ -242,15 +242,28 @@ button.control { display: flex; align-items: center; justify-content: space-betw
 .form-note { font-size: 1.05rem; line-height: 1.5; color: var(--sand); }
 
 /* blog */
-.inline, .credit a { color: var(--gold); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.credit a { color: var(--gold); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
 .credit { color: var(--sand); font-size: 1.1rem; }
-.posts li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px clamp(24px, 5vw, 80px); padding: 44px 0; border-top: 1px solid var(--line); }
-.posts :is(h2, h3) { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 400; line-height: 1.14; letter-spacing: -0.01em; text-wrap: balance; }
-.posts :is(h2, h3) a { transition: color 0.3s; }
-.posts :is(h2, h3) a:hover { color: var(--gold); }
-.posts .credit { margin-top: 14px; }
-.wrap.blog-list { padding-block: 24px 40px; }
-.from-blog > h2 { margin-bottom: 36px; }
+.posts { display: grid; gap: 28px; }
+.post {
+  position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 80px); align-items: center;
+  padding: clamp(26px, 4.5vw, 60px); border: 1px solid var(--line); border-radius: 28px; background: rgb(5 3 2 / 0.7); transition: border-color 0.3s;
+}
+.post:hover { border-color: var(--gold); }
+.post :is(h2, h3) { font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; margin-bottom: 16px; }
+.post a::after { content: ''; position: absolute; inset: 0; border-radius: 28px; }
+.post a:focus-visible { outline: none; }
+.post a:focus-visible::after { outline: 2px solid var(--gold); outline-offset: 4px; }
+.post .credit { margin-top: 12px; }
+.post .btn { margin-top: 26px; }
+.post:hover .btn { background: rgb(239 190 114 / 0.1); }
+.post:hover .btn span { transform: translateX(5px); }
+.tithi { width: 100%; max-width: 360px; justify-self: center; fill: none; stroke: var(--gold); stroke-width: 1; }
+.tithi > circle, .tithi g circle { stroke-opacity: 0.45; }
+.tithi .lit { fill: var(--gold); stroke: none; }
+.wrap.blog-list { padding-block: 16px 40px; }
+.blog-list > .credit { margin: 32px auto 0; text-align: center; }
+.from-blog > h2 { margin-bottom: 32px; }
 
 .article { max-width: calc(44rem + 2 * var(--gutter)); padding-top: 56px; }
 .article h1 { font-size: clamp(2.5rem, 5.6vw, 4.2rem); margin: 18px 0 22px; }
@@ -267,10 +280,11 @@ button.control { display: flex; align-items: center; justify-content: space-betw
 .prose > ol { padding-left: 1.5em; }
 .prose > ol ::marker { color: var(--gold); }
 .sources { font-size: 1.08rem; line-height: 1.5; color: var(--sand); overflow-wrap: anywhere; }
-.origin { margin-top: 64px; padding: 28px clamp(20px, 4vw, 36px); border: 1px solid var(--gold); border-radius: 22px; }
-.origin .text-link { margin-top: 10px; }
+.origin { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); }
+.article-end { margin-top: 56px; padding: clamp(28px, 5vw, 48px); border: 1px solid var(--gold); border-radius: 28px; text-align: center; }
+.article-end h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+.article-end p { margin: 12px auto 24px; }
 .next { margin-top: 44px; }
-.article > .btn { margin-top: 44px; }
 .next a { display: block; font-size: 1.7rem; line-height: 1.25; transition: color 0.3s; }
 .next a:hover { color: var(--gold); }
 .next span { display: block; font-size: 1.1rem; color: var(--sand); margin-bottom: 6px; }
@@ -302,9 +316,10 @@ button.control { display: flex; align-items: center; justify-content: space-betw
   .split .arch, .portrait { width: min(100%, 400px); max-width: none; margin-inline: auto; }
   .kundli svg { order: 0; justify-self: center; max-width: 420px; }
   .readings article { grid-template-columns: minmax(0, 1fr); padding: 44px 0; }
+  .post { grid-template-columns: minmax(0, 1fr); }
+  .tithi { max-width: 230px; }
 }
 @media (max-width: 560px) {
-  .posts li { grid-template-columns: minmax(0, 1fr); padding: 32px 0; }
   .hero { padding-top: 108px; padding-bottom: 48px; }
   .hero h1 { font-size: clamp(2.4rem, 12.4vw, 3.3rem); }
   .hero-moon { width: min(80%, 33svh); }

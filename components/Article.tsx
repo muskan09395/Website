@@ -21,28 +21,25 @@ export default function Article({ slug, lede, children }: { slug: string; lede: 
     <article className="article wrap">
       <header>
         <Link href="/blog/" className="back">
-          <span aria-hidden="true">←</span> Blog
+          <span aria-hidden="true">←</span> All articles
         </Link>
         <h1>{post.title}</h1>
         <p className="lede">{lede}</p>
         <p className="credit">
-          First published by{' '}
+          {post.minutes} min read, first published by{' '}
           <a href={post.source} target="_blank" rel="noopener">
-            {hipl.name}, {hipl.fullName}
+            {hipl.name}
           </a>
-          . {post.minutes} min read.
         </p>
         <Rule />
       </header>
       <div className="prose">{children}</div>
-      <aside className="origin">
-        <p>
-          This article first appeared in {hipl.series}, a series by {hipl.fullName}.
-        </p>
-        <a className="text-link" href={post.source} target="_blank" rel="noopener">
-          Read the original on {hipl.name} <span aria-hidden="true">→</span>
+      <p className="origin credit">
+        This article first appeared in {hipl.series}, a series by {hipl.fullName}.{' '}
+        <a href={post.source} target="_blank" rel="noopener">
+          Read the original on {hipl.name}
         </a>
-      </aside>
+      </p>
       {others.length > 0 && (
         <nav className="next" aria-label="More articles">
           {others.map((p) => (
@@ -53,7 +50,11 @@ export default function Article({ slug, lede, children }: { slug: string; lede: 
           ))}
         </nav>
       )}
-      <BookButton outline />
+      <aside className="article-end">
+        <h2>Curious about your own chart?</h2>
+        <p>Muskan can read it with you.</p>
+        <BookButton />
+      </aside>
     </article>
   );
 }

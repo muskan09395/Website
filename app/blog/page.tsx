@@ -12,20 +12,19 @@ export default function Blog() {
   return (
     <>
       <section className="page-head wrap">
-        <h1>
-          Stories from <em>the sky</em>
-        </h1>
+        <h1>Blog</h1>
         <Rule />
-        <p>
-          Muskan is a contributor to{' '}
-          <a className="inline" href={hipl.url} target="_blank" rel="noopener">
-            {hipl.series}
-          </a>
-          , the Jyotish series by {hipl.fullName} ({hipl.name}). New pieces from it appear here.
-        </p>
+        <p>Short reads on Jyotish, the Moon and the Hindu calendar.</p>
       </section>
       <section className="wrap blog-list">
         <PostList />
+        <p className="credit">
+          Muskan is a contributor to{' '}
+          <a href={hipl.url} target="_blank" rel="noopener">
+            {hipl.series}
+          </a>
+          , the Jyotish series by {hipl.fullName} ({hipl.name}).
+        </p>
       </section>
     </>
   );

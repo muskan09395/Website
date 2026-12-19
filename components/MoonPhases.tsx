@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { litPath } from './moon';
 
 const SYNODIC = 29.530588853;
 const NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);
@@ -21,16 +22,6 @@ function phaseName(age: number) {
   if (age < 2 * q) return 'Waxing gibbous moon';
   if (age < 3 * q) return 'Waning gibbous moon';
   return 'Waning crescent moon';
-}
-
-/** Lit part of a disc of radius r at phase p (0 new, .5 full), as seen from the northern hemisphere. */
-function litPath(p: number, r: number) {
-  const waxing = p < 0.5;
-  const k = Math.cos(2 * Math.PI * p);
-  const rx = Math.abs(k * r).toFixed(2);
-  const limb = waxing ? 1 : 0;
-  const inner = k > 0 ? 1 - limb : limb;
-  return `M0 ${-r}A${r} ${r} 0 0 ${limb} 0 ${r}A${rx} ${r} 0 0 ${inner} 0 ${-r}Z`;
 }
 
 function Moon({ p, r }: { p: number; r: number }) {
